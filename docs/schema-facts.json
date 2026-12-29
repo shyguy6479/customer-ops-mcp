@@ -1,0 +1,2900 @@
+{
+  "generatedAt": "2026-12-29T14:15:47.633Z",
+  "fixtureNotice": "Generated against whatever DATABASE_READ_URL was configured. When run against demo/postgres, these facts describe the LOCAL DEVELOPMENT/DEMO FIXTURE ONLY — production semantics MUST be re-verified against the real customer schema.",
+  "session": {
+    "database": "customer_ops_demo",
+    "current_user": "mcp_read_role",
+    "session_user": "mcp_read_role",
+    "pg_version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "transaction_read_only": "on",
+    "search_path": "pg_catalog"
+  },
+  "currentRole": {
+    "rolname": "mcp_read_role",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolreplication": false,
+    "rolbypassrls": false
+  },
+  "roleMemberships": [],
+  "schemas": [
+    {
+      "name": "integration_mcp",
+      "owner": "integration_owner",
+      "current_user_usage": true,
+      "current_user_create": false,
+      "public_usage": false,
+      "public_create": false
+    },
+    {
+      "name": "public",
+      "owner": "pg_database_owner",
+      "current_user_usage": true,
+      "current_user_create": false,
+      "public_usage": true,
+      "public_create": false
+    }
+  ],
+  "enums": [],
+  "functions": [
+    {
+      "schema": "public",
+      "name": "fn_tickets_touch_updated_at",
+      "args": "",
+      "security_definer": false,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "owner": "postgres",
+      "public_execute": true,
+      "current_user_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "legacy_recalc_ticket_priority",
+      "args": "p_ticket_id bigint",
+      "security_definer": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "owner": "postgres",
+      "public_execute": false,
+      "current_user_execute": false
+    }
+  ],
+  "relations": [
+    {
+      "schema": "integration_mcp",
+      "name": "audit_event",
+      "kind": "table",
+      "owner": "integration_owner",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": true,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "audit_event_id",
+          "ordinal": 1,
+          "dataType": "uuid",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "occurred_at",
+          "ordinal": 2,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "clock_timestamp()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "minValue": null,
+            "maxValue": null
+          }
+        },
+        {
+          "name": "actor_id",
+          "ordinal": 3,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "actor_type",
+          "ordinal": 4,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0,
+            "distinctSampleValues": []
+          }
+        },
+        {
+          "name": "request_id",
+          "ordinal": 5,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "trace_id",
+          "ordinal": 6,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "tenant_id",
+          "ordinal": 7,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "operation",
+          "ordinal": 8,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "target_type",
+          "ordinal": 9,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0,
+            "distinctSampleValues": []
+          }
+        },
+        {
+          "name": "target_id",
+          "ordinal": 10,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "outcome",
+          "ordinal": 11,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "idempotency_key_hash",
+          "ordinal": 12,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "change_metadata",
+          "ordinal": 13,
+          "dataType": "jsonb",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "jsonbTopKeys": []
+          }
+        },
+        {
+          "name": "server_version",
+          "ordinal": 14,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "audit_event_outcome_check",
+          "type": "CHECK",
+          "definition": "CHECK (outcome = 'success'::text)"
+        },
+        {
+          "name": "audit_event_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (audit_event_id)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "audit_event_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX audit_event_pkey ON integration_mcp.audit_event USING btree (audit_event_id)"
+        },
+        {
+          "name": "idx_audit_event_occurred",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_audit_event_occurred ON integration_mcp.audit_event USING btree (occurred_at DESC, audit_event_id DESC)"
+        },
+        {
+          "name": "idx_audit_event_request",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_audit_event_request ON integration_mcp.audit_event USING btree (request_id)"
+        },
+        {
+          "name": "idx_audit_event_tenant_target",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_audit_event_tenant_target ON integration_mcp.audit_event USING btree (tenant_id, target_type, target_id)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "integration_mcp",
+      "name": "idempotency_key",
+      "kind": "table",
+      "owner": "integration_owner",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "principal_id",
+          "ordinal": 1,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "tenant_scope_hash",
+          "ordinal": 2,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "operation",
+          "ordinal": 3,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "target_id",
+          "ordinal": 4,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "idempotency_key",
+          "ordinal": 5,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "request_hash",
+          "ordinal": 6,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "response_json",
+          "ordinal": 7,
+          "dataType": "jsonb",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "audit_event_id",
+          "ordinal": 8,
+          "dataType": "uuid",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "created_at",
+          "ordinal": 9,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "clock_timestamp()",
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "idempotency_key_audit_event_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (audit_event_id) REFERENCES integration_mcp.audit_event(audit_event_id)"
+        },
+        {
+          "name": "idempotency_key_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (principal_id, tenant_scope_hash, operation, target_id, idempotency_key)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idempotency_key_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX idempotency_key_pkey ON integration_mcp.idempotency_key USING btree (principal_id, tenant_scope_hash, operation, target_id, idempotency_key)"
+        },
+        {
+          "name": "idx_idempotency_created",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_idempotency_created ON integration_mcp.idempotency_key USING btree (created_at DESC)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "customer_contacts",
+      "kind": "table",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "contact_id",
+          "ordinal": 1,
+          "dataType": "uuid",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "org_ref",
+          "ordinal": 2,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 1
+          }
+        },
+        {
+          "name": "email_address",
+          "ordinal": 3,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "medium",
+            "reasons": [
+              "personal_contact_pii_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 6,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "email",
+          "ordinal": 4,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "medium",
+            "reasons": [
+              "personal_contact_pii_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 25,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "full_name",
+          "ordinal": 5,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "medium",
+            "reasons": [
+              "personal_contact_pii_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 1,
+            "emptyStringCount": 1
+          }
+        },
+        {
+          "name": "phone",
+          "ordinal": 6,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "medium",
+            "reasons": [
+              "personal_contact_pii_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 1,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "tax_id_last4",
+          "ordinal": 7,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "high",
+            "reasons": [
+              "financial_or_internal_commercial_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "ssn_hash",
+          "ordinal": 8,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "high",
+            "reasons": [
+              "credential_or_national_id_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "notes",
+          "ordinal": 9,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "medium",
+            "reasons": [
+              "free_text_possible_pii_or_prompt_injection"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "DeletedAt",
+          "ordinal": 10,
+          "dataType": "timestamp with time zone",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": true,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 33,
+            "minValue": "2024-06-01 12:00:00+00",
+            "maxValue": "2024-06-01 12:00:00+00"
+          }
+        },
+        {
+          "name": "status_txt",
+          "ordinal": 11,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 2,
+            "emptyStringCount": 1,
+            "distinctSampleValues": [
+              {
+                "value": "active",
+                "count": 26
+              },
+              {
+                "value": "ACTIVE",
+                "count": 3
+              },
+              {
+                "value": "<NULL>",
+                "count": 2
+              },
+              {
+                "value": "inactive",
+                "count": 2
+              },
+              {
+                "value": "",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "created_at",
+          "ordinal": 12,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 34,
+            "nullCount": 0,
+            "minValue": "2021-09-01 10:00:00+00",
+            "maxValue": "2023-12-01 10:00:00+00"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "customer_contacts_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (contact_id)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "customer_contacts_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX customer_contacts_pkey ON public.customer_contacts USING btree (contact_id)"
+        },
+        {
+          "name": "idx_customer_contacts_email_addr_lower",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_customer_contacts_email_addr_lower ON public.customer_contacts USING btree (lower(email_address)) WHERE (email_address IS NOT NULL)"
+        },
+        {
+          "name": "idx_customer_contacts_email_lower",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_customer_contacts_email_lower ON public.customer_contacts USING btree (lower(email)) WHERE (email IS NOT NULL)"
+        },
+        {
+          "name": "idx_customer_contacts_org_ref",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_customer_contacts_org_ref ON public.customer_contacts USING btree (org_ref)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "invoice",
+      "kind": "table",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "id",
+          "ordinal": 1,
+          "dataType": "bigint",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "order_no",
+          "ordinal": 2,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "invoice_status",
+          "ordinal": 3,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 1,
+            "emptyStringCount": 1,
+            "distinctSampleValues": [
+              {
+                "value": "OPEN",
+                "count": 11
+              },
+              {
+                "value": "PAID",
+                "count": 9
+              },
+              {
+                "value": "unpaid",
+                "count": 9
+              },
+              {
+                "value": "open",
+                "count": 3
+              },
+              {
+                "value": "OVERDUE",
+                "count": 2
+              },
+              {
+                "value": "VOID",
+                "count": 2
+              },
+              {
+                "value": "",
+                "count": 1
+              },
+              {
+                "value": "<NULL>",
+                "count": 1
+              },
+              {
+                "value": "PARTIAL",
+                "count": 1
+              },
+              {
+                "value": "paid",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "paid_at",
+          "ordinal": 4,
+          "dataType": "timestamp with time zone",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 29,
+            "minValue": "2026-10-20 10:00:00+00",
+            "maxValue": "2026-12-01 09:30:00+00"
+          }
+        },
+        {
+          "name": "due_dt",
+          "ordinal": 5,
+          "dataType": "date",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "minValue": "1900-01-01",
+            "maxValue": "9999-12-31",
+            "sentinelDatesFound": [
+              "1900-01-01",
+              "9999-12-31"
+            ]
+          }
+        },
+        {
+          "name": "amount",
+          "ordinal": 6,
+          "dataType": "numeric(12,2)",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "currency",
+          "ordinal": 7,
+          "dataType": "character(3)",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "emptyStringCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "USD",
+                "count": 35
+              },
+              {
+                "value": "EUR",
+                "count": 5
+              }
+            ]
+          }
+        },
+        {
+          "name": "deleted",
+          "ordinal": 8,
+          "dataType": "boolean",
+          "notNull": true,
+          "defaultExpr": "false",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "false",
+                "count": 37
+              },
+              {
+                "value": "true",
+                "count": 3
+              }
+            ]
+          }
+        },
+        {
+          "name": "payment_token_last4",
+          "ordinal": 9,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "high",
+            "reasons": [
+              "financial_or_internal_commercial_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "created_at",
+          "ordinal": 10,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "minValue": "2026-10-06 00:00:00+00",
+            "maxValue": "2026-12-12 00:00:00+00"
+          }
+        },
+        {
+          "name": "updated_at",
+          "ordinal": 11,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "minValue": "2026-10-06 00:00:00+00",
+            "maxValue": "2026-12-12 00:00:00+00"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "invoice_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_invoice_due_dt",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_invoice_due_dt ON public.invoice USING btree (due_dt, id)"
+        },
+        {
+          "name": "idx_invoice_order_no",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_invoice_order_no ON public.invoice USING btree (order_no)"
+        },
+        {
+          "name": "invoice_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX invoice_pkey ON public.invoice USING btree (id)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "orders_legacy",
+      "kind": "table",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "order_no",
+          "ordinal": 1,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "customer",
+          "ordinal": 2,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "org_id",
+          "ordinal": 3,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 1
+          }
+        },
+        {
+          "name": "state",
+          "ordinal": 4,
+          "dataType": "character varying(40)",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 1,
+            "emptyStringCount": 1,
+            "distinctSampleValues": [
+              {
+                "value": "OPEN",
+                "count": 11
+              },
+              {
+                "value": "PROCESSING",
+                "count": 8
+              },
+              {
+                "value": "SHIPPED",
+                "count": 7
+              },
+              {
+                "value": "CANCELLED",
+                "count": 2
+              },
+              {
+                "value": "",
+                "count": 1
+              },
+              {
+                "value": "<NULL>",
+                "count": 1
+              },
+              {
+                "value": "cancelled",
+                "count": 1
+              },
+              {
+                "value": "open",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "order_date",
+          "ordinal": 5,
+          "dataType": "timestamp without time zone",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "minValue": "2026-06-02 08:00:00",
+            "maxValue": "2026-12-10 12:00:00"
+          }
+        },
+        {
+          "name": "cancelled",
+          "ordinal": 6,
+          "dataType": "boolean",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 2,
+            "distinctSampleValues": [
+              {
+                "value": "false",
+                "count": 28
+              },
+              {
+                "value": "<NULL>",
+                "count": 2
+              },
+              {
+                "value": "true",
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "total_cents",
+          "ordinal": 7,
+          "dataType": "integer",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "currency",
+          "ordinal": 8,
+          "dataType": "character(3)",
+          "notNull": true,
+          "defaultExpr": "'USD'::bpchar",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "emptyStringCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "USD",
+                "count": 22
+              },
+              {
+                "value": "usd",
+                "count": 6
+              },
+              {
+                "value": "EUR",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "internal_cost_cents",
+          "ordinal": 9,
+          "dataType": "integer",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": false,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "high",
+            "reasons": [
+              "financial_or_internal_commercial_pattern"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 0,
+            "nullCount": 0,
+            "blockedByPrivilege": true
+          }
+        },
+        {
+          "name": "updated_at",
+          "ordinal": 10,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "minValue": "2026-06-02 08:00:00+00",
+            "maxValue": "2026-12-10 12:00:00+00"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "orders_legacy_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (order_no)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_orders_legacy_order_date",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_orders_legacy_order_date ON public.orders_legacy USING btree (order_date DESC, order_no DESC)"
+        },
+        {
+          "name": "idx_orders_legacy_org_id",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_orders_legacy_org_id ON public.orders_legacy USING btree (org_id)"
+        },
+        {
+          "name": "orders_legacy_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX orders_legacy_pkey ON public.orders_legacy USING btree (order_no)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "org",
+      "kind": "table",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "orgid",
+          "ordinal": 1,
+          "dataType": "bigint",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 6,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "OrgName",
+          "ordinal": 2,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": true,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 6,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "active_flag",
+          "ordinal": 3,
+          "dataType": "character(1)",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 6,
+            "nullCount": 1,
+            "emptyStringCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "Y",
+                "count": 4
+              },
+              {
+                "value": "<NULL>",
+                "count": 1
+              },
+              {
+                "value": "N",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "meta",
+          "ordinal": 4,
+          "dataType": "jsonb",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 6,
+            "nullCount": 0,
+            "jsonbTopKeys": [
+              "billing_contact",
+              "churned_reason",
+              "legacy_code",
+              "region",
+              "tier"
+            ]
+          }
+        },
+        {
+          "name": "created",
+          "ordinal": 5,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 6,
+            "nullCount": 0,
+            "minValue": "2021-08-11 08:00:00+00",
+            "maxValue": "2023-06-22 16:45:00+00"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "org_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (orgid)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "org_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX org_pkey ON public.org USING btree (orgid)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "ticket_events",
+      "kind": "table",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "event_id",
+          "ordinal": 1,
+          "dataType": "bigint",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "a",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "ticket_id",
+          "ordinal": 2,
+          "dataType": "bigint",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "type",
+          "ordinal": 3,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "emptyStringCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "status_change",
+                "count": 14
+              },
+              {
+                "value": "assignment",
+                "count": 13
+              },
+              {
+                "value": "comment",
+                "count": 13
+              }
+            ]
+          }
+        },
+        {
+          "name": "old_value",
+          "ordinal": 4,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 26,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "new_value",
+          "ordinal": 5,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "actor_label",
+          "ordinal": 6,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "created",
+          "ordinal": 7,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 40,
+            "nullCount": 0,
+            "minValue": "2026-12-05 09:00:00+00",
+            "maxValue": "2026-12-16 08:00:00+00"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "ticket_events_ticket_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (ticket_id) REFERENCES public.tickets(ticketid)"
+        },
+        {
+          "name": "ticket_events_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (event_id)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_ticket_events_ticket_created",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_ticket_events_ticket_created ON public.ticket_events USING btree (ticket_id, created DESC, event_id DESC)"
+        },
+        {
+          "name": "ticket_events_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX ticket_events_pkey ON public.ticket_events USING btree (event_id)"
+        }
+      ],
+      "triggers": [],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "tickets",
+      "kind": "table",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": false,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "ticketid",
+          "ordinal": 1,
+          "dataType": "bigint",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "account_id",
+          "ordinal": 2,
+          "dataType": "bigint",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "contact",
+          "ordinal": 3,
+          "dataType": "uuid",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "customer_ref",
+          "ordinal": 4,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "subject",
+          "ordinal": 5,
+          "dataType": "text",
+          "notNull": true,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "status",
+          "ordinal": 6,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 1,
+            "emptyStringCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "open",
+                "count": 8
+              },
+              {
+                "value": "pending",
+                "count": 7
+              },
+              {
+                "value": "waiting_customer",
+                "count": 7
+              },
+              {
+                "value": "resolved",
+                "count": 6
+              },
+              {
+                "value": "<NULL>",
+                "count": 1
+              },
+              {
+                "value": "OPEN",
+                "count": 1
+              },
+              {
+                "value": "closed",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "status_code",
+          "ordinal": 7,
+          "dataType": "integer",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "10",
+                "count": 9
+              },
+              {
+                "value": "20",
+                "count": 7
+              },
+              {
+                "value": "30",
+                "count": 7
+              },
+              {
+                "value": "40",
+                "count": 6
+              },
+              {
+                "value": "50",
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_user_id",
+          "ordinal": 8,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 10
+          }
+        },
+        {
+          "name": "body",
+          "ordinal": 9,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "medium",
+            "reasons": [
+              "free_text_possible_pii_or_prompt_injection"
+            ]
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "meta",
+          "ordinal": 10,
+          "dataType": "jsonb",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0,
+            "jsonbTopKeys": [
+              "channel",
+              "priority",
+              "tags"
+            ]
+          }
+        },
+        {
+          "name": "created_at",
+          "ordinal": 11,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0,
+            "minValue": "2026-12-01 14:00:00+00",
+            "maxValue": "2026-12-12 12:00:00+00"
+          }
+        },
+        {
+          "name": "updated_at",
+          "ordinal": 12,
+          "dataType": "timestamp with time zone",
+          "notNull": true,
+          "defaultExpr": "now()",
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 31,
+            "nullCount": 0,
+            "minValue": "2026-12-01 14:00:00+00",
+            "maxValue": "2026-12-12 12:00:00+00"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "name": "tickets_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (ticketid)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_tickets_account_updated",
+          "unique": false,
+          "primary": false,
+          "definition": "CREATE INDEX idx_tickets_account_updated ON public.tickets USING btree (account_id, updated_at DESC, ticketid DESC)"
+        },
+        {
+          "name": "tickets_pkey",
+          "unique": true,
+          "primary": true,
+          "definition": "CREATE UNIQUE INDEX tickets_pkey ON public.tickets USING btree (ticketid)"
+        }
+      ],
+      "triggers": [
+        {
+          "name": "trg_tickets_touch_updated_at",
+          "definition": "CREATE TRIGGER trg_tickets_touch_updated_at BEFORE UPDATE ON public.tickets FOR EACH ROW EXECUTE FUNCTION public.fn_tickets_touch_updated_at()"
+        }
+      ],
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "name": "v_order_summary",
+      "kind": "view",
+      "owner": "postgres",
+      "estimatedRows": 0,
+      "rlsEnabled": false,
+      "rlsForced": false,
+      "tablePrivileges": {
+        "select": true,
+        "insert": false,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "columns": [
+        {
+          "name": "order_no",
+          "ordinal": 1,
+          "dataType": "text",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "emptyStringCount": 0
+          }
+        },
+        {
+          "name": "org_id",
+          "ordinal": 2,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 1
+          }
+        },
+        {
+          "name": "state",
+          "ordinal": 3,
+          "dataType": "character varying(40)",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 1,
+            "emptyStringCount": 1,
+            "distinctSampleValues": [
+              {
+                "value": "OPEN",
+                "count": 11
+              },
+              {
+                "value": "PROCESSING",
+                "count": 8
+              },
+              {
+                "value": "SHIPPED",
+                "count": 7
+              },
+              {
+                "value": "CANCELLED",
+                "count": 2
+              },
+              {
+                "value": "",
+                "count": 1
+              },
+              {
+                "value": "<NULL>",
+                "count": 1
+              },
+              {
+                "value": "cancelled",
+                "count": 1
+              },
+              {
+                "value": "open",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "order_date",
+          "ordinal": 4,
+          "dataType": "timestamp without time zone",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "minValue": "2026-06-02 08:00:00",
+            "maxValue": "2026-12-10 12:00:00"
+          }
+        },
+        {
+          "name": "total_cents",
+          "ordinal": 5,
+          "dataType": "integer",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0
+          }
+        },
+        {
+          "name": "currency",
+          "ordinal": 6,
+          "dataType": "character(3)",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0,
+            "emptyStringCount": 0,
+            "distinctSampleValues": [
+              {
+                "value": "USD",
+                "count": 22
+              },
+              {
+                "value": "usd",
+                "count": 6
+              },
+              {
+                "value": "EUR",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "invoice_count",
+          "ordinal": 7,
+          "dataType": "bigint",
+          "notNull": false,
+          "defaultExpr": null,
+          "identity": "",
+          "generated": "",
+          "canSelect": true,
+          "canInsert": false,
+          "canUpdate": false,
+          "quotedOrMixedCase": false,
+          "sensitivity": {
+            "level": "low",
+            "reasons": []
+          },
+          "sampleStats": {
+            "sampledRows": 32,
+            "nullCount": 0
+          }
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "triggers": [],
+      "policies": [],
+      "viewDefinition": " SELECT o.order_no,\n    o.org_id,\n    o.state,\n    o.order_date,\n    o.total_cents,\n    o.currency,\n    count(i.id) AS invoice_count\n   FROM public.orders_legacy o\n     LEFT JOIN public.invoice i ON i.order_no = o.order_no AND i.deleted = false\n  GROUP BY o.order_no, o.org_id, o.state, o.order_date, o.total_cents, o.currency;"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "integration_mcp.idempotency_key.audit_event_id",
+      "to": "integration_mcp.audit_event.audit_event_id",
+      "declared": true,
+      "sampledNonNull": 0,
+      "sampledMatched": 0,
+      "matchRate": 1,
+      "orphanCountSample": 0,
+      "confidence": "declared",
+      "evidence": "Declared FOREIGN KEY constraint \"idempotency_key_audit_event_id_fkey\" in pg_constraint.",
+      "caveat": "Declared FK enforces referential integrity in PostgreSQL."
+    },
+    {
+      "from": "public.ticket_events.ticket_id",
+      "to": "public.tickets.ticketid",
+      "declared": true,
+      "sampledNonNull": 0,
+      "sampledMatched": 0,
+      "matchRate": 1,
+      "orphanCountSample": 0,
+      "confidence": "declared",
+      "evidence": "Declared FOREIGN KEY constraint \"ticket_events_ticket_id_fkey\" in pg_constraint.",
+      "caveat": "Declared FK enforces referential integrity in PostgreSQL."
+    },
+    {
+      "from": "public.customer_contacts.org_ref",
+      "to": "public.org.orgid",
+      "declared": false,
+      "sampledNonNull": 33,
+      "sampledMatched": 32,
+      "matchRate": 0.9697,
+      "orphanCountSample": 1,
+      "confidence": "high",
+      "evidence": "32/33 (97.0%) non-null sampled values match public.org.orgid; 1 orphan/unmatched values in sample.",
+      "caveat": "No declared FOREIGN KEY exists. Treat as a strong inference pending customer confirmation and handle orphan rows explicitly."
+    },
+    {
+      "from": "public.invoice.order_no",
+      "to": "public.orders_legacy.order_no",
+      "declared": false,
+      "sampledNonNull": 40,
+      "sampledMatched": 39,
+      "matchRate": 0.975,
+      "orphanCountSample": 1,
+      "confidence": "high",
+      "evidence": "39/40 (97.5%) non-null sampled values match public.orders_legacy.order_no; 1 orphan/unmatched values in sample.",
+      "caveat": "No declared FOREIGN KEY exists. Treat as a strong inference pending customer confirmation and handle orphan rows explicitly."
+    },
+    {
+      "from": "public.orders_legacy.customer",
+      "to": "public.org.orgid",
+      "declared": false,
+      "sampledNonNull": 32,
+      "sampledMatched": 6,
+      "matchRate": 0.1875,
+      "orphanCountSample": 26,
+      "confidence": "low_or_misleading",
+      "evidence": "6/32 (18.8%) non-null sampled values match public.org.orgid; 26 orphan/unmatched values in sample.",
+      "caveat": "LOW match rate! Column name appears misleading/coincidental (do NOT join or scope tenant isolation on this column)."
+    },
+    {
+      "from": "public.orders_legacy.org_id",
+      "to": "public.org.orgid",
+      "declared": false,
+      "sampledNonNull": 31,
+      "sampledMatched": 31,
+      "matchRate": 1,
+      "orphanCountSample": 0,
+      "confidence": "high",
+      "evidence": "31/31 (100.0%) non-null sampled values match public.org.orgid; 0 orphan/unmatched values in sample.",
+      "caveat": "No declared FOREIGN KEY exists. Treat as a strong inference pending customer confirmation and handle orphan rows explicitly."
+    },
+    {
+      "from": "public.tickets.account_id",
+      "to": "public.org.orgid",
+      "declared": false,
+      "sampledNonNull": 31,
+      "sampledMatched": 31,
+      "matchRate": 1,
+      "orphanCountSample": 0,
+      "confidence": "high",
+      "evidence": "31/31 (100.0%) non-null sampled values match public.org.orgid; 0 orphan/unmatched values in sample.",
+      "caveat": "No declared FOREIGN KEY exists. Treat as a strong inference pending customer confirmation and handle orphan rows explicitly."
+    },
+    {
+      "from": "public.tickets.contact",
+      "to": "public.customer_contacts.contact_id",
+      "declared": false,
+      "sampledNonNull": 31,
+      "sampledMatched": 31,
+      "matchRate": 1,
+      "orphanCountSample": 0,
+      "confidence": "high",
+      "evidence": "31/31 (100.0%) non-null sampled values match public.customer_contacts.contact_id; 0 orphan/unmatched values in sample.",
+      "caveat": "No declared FOREIGN KEY exists. Treat as a strong inference pending customer confirmation and handle orphan rows explicitly."
+    },
+    {
+      "from": "public.tickets.customer_ref",
+      "to": "public.org.orgid",
+      "declared": false,
+      "sampledNonNull": 31,
+      "sampledMatched": 7,
+      "matchRate": 0.2258,
+      "orphanCountSample": 24,
+      "confidence": "low_or_misleading",
+      "evidence": "7/31 (22.6%) non-null sampled values match public.org.orgid; 24 orphan/unmatched values in sample.",
+      "caveat": "LOW match rate! Column name appears misleading/coincidental (do NOT join or scope tenant isolation on this column)."
+    }
+  ],
+  "dataQualityFindings": [
+    {
+      "category": "dual_email_columns",
+      "relation": "public.customer_contacts",
+      "detail": "Sample: 25 rows populate only email_address, 6 only email, 3 both (2 disagree after lowercasing).",
+      "sampleBased": true
+    },
+    {
+      "category": "soft_delete_and_nulls",
+      "relation": "public.customer_contacts",
+      "detail": "Sample: 1 rows have non-null quoted \"DeletedAt\"; 1 empty-string full_name vs 1 NULL full_name.",
+      "sampleBased": true
+    },
+    {
+      "category": "duplicate_contacts",
+      "relation": "public.customer_contacts",
+      "detail": "Sample: 1 duplicate (org_ref, lower(email)) group(s) among active contacts.",
+      "sampleBased": true
+    },
+    {
+      "category": "duplicate_organisations_punctuation",
+      "relation": "public.org",
+      "detail": "Sample: 3 group(s) of organisations share the same punctuation-stripped lowercase \"OrgName\".",
+      "sampleBased": true
+    },
+    {
+      "category": "conflicting_order_state",
+      "relation": "public.orders_legacy",
+      "detail": "Sample: 2 row(s) with state='CANCELLED' & cancelled IS NULL; 1 row(s) with state='OPEN' & cancelled=true; 1 row(s) with NULL org_id.",
+      "sampleBased": true
+    },
+    {
+      "category": "timezone_ambiguity",
+      "relation": "public.orders_legacy",
+      "detail": "Column order_date is \"timestamp without time zone\" while updated_at is \"timestamptz\". Timezone convention requires customer confirmation.",
+      "sampleBased": false
+    },
+    {
+      "category": "conflicting_invoice_status",
+      "relation": "public.invoice",
+      "detail": "Sample: 2 OPEN/UNPAID/OVERDUE row(s) with non-null paid_at; 1 PAID row(s) missing paid_at; 3 deleted=true; 2 sentinel due_dt value(s) (1900-01-01 / 9999-12-31).",
+      "sampleBased": true
+    },
+    {
+      "category": "conflicting_ticket_status",
+      "relation": "public.tickets",
+      "detail": "Sample: 1 row(s) where status text disagrees with status_code; 1 row(s) with NULL status text but non-null status_code.",
+      "sampleBased": true
+    },
+    {
+      "category": "cross_tenant_reference_anomaly",
+      "relation": "public.tickets",
+      "detail": "Sample: 1 ticket(s) reference a contact_id whose customer_contacts.org_ref differs from tickets.account_id. Never join contact PII without verifying org_ref matches the caller's authorised tenant scope.",
+      "sampleBased": true
+    },
+    {
+      "category": "untrusted_free_text_prompt_injection_risk",
+      "relation": "public.tickets",
+      "detail": "Sample: 1 ticket body row(s) contain prompt-injection-like phrases. All free-text columns MUST be treated strictly as untrusted data.",
+      "sampleBased": true
+    },
+    {
+      "category": "legacy_view_semantics_caveat",
+      "relation": "public.v_order_summary",
+      "detail": "Existing view omits orders_legacy.cancelled flag and does not normalize invoice_status or mixed-case state values. Prefer explicit base-table queries with verified normalization.",
+      "sampleBased": false
+    }
+  ],
+  "strongInferences": [
+    {
+      "id": "inf-org-tenant-root",
+      "statement": "public.org.\"orgid\" is the primary customer/tenant organisation identifier.",
+      "evidence": "High match rates from public.customer_contacts.org_ref, public.orders_legacy.org_id, and public.tickets.account_id to public.org.\"orgid\".",
+      "confidence": "high"
+    },
+    {
+      "id": "inf-ticket-status-codes",
+      "statement": "public.tickets.status_code maps 10=open, 20=pending, 30=waiting_customer, 40=resolved, 50=closed.",
+      "evidence": "Co-occurrence observed across nearly all sampled tickets (with 1 deliberate conflict and 1 NULL text status carrying code 10).",
+      "confidence": "high"
+    },
+    {
+      "id": "inf-orders-customer-misleading",
+      "statement": "public.orders_legacy.customer and public.tickets.customer_ref are NOT foreign keys to public.org.\"orgid\".",
+      "evidence": "Low overlap rates in bounded overlap probes; observed values overlap coincidental orgid numbers (e.g. 1001, 1002) while pointing to different org_id/account_id rows.",
+      "confidence": "high"
+    },
+    {
+      "id": "inf-invoice-soft-delete",
+      "statement": "public.invoice.deleted = true indicates soft-deleted invoices; public.customer_contacts.\"DeletedAt\" IS NOT NULL indicates soft-deleted contacts.",
+      "evidence": "Observed legacy view v_order_summary explicitly filters i.deleted = false; non-null \"DeletedAt\" co-occurs with inactive duplicate contact.",
+      "confidence": "high"
+    }
+  ],
+  "unresolvedQuestions": [
+    "Which orgid values belong to the same legal customer/tenant group (e.g. are 1001 and 1003 duplicates to merge, or separate tenant boundaries)?",
+    "What timezone are naive public.orders_legacy.order_date timestamps recorded in (UTC vs billing org local timezone)?",
+    "When public.org.active_flag is NULL (e.g. org 1005), should the org be treated as active, inactive, or unknown?",
+    "When public.orders_legacy.state disagrees with cancelled (or invoice_status disagrees with paid_at, or tickets.status disagrees with status_code), which column is authoritative?",
+    "When both public.customer_contacts.email_address and email are populated with different values, which is authoritative?",
+    "Should internal billing/ERP codes (orders_legacy.customer, tickets.customer_ref) be hidden or mapped via an external ERP lookup table?",
+    "What does public.tickets.owner_user_id reference? No users/agents table is present in the accessible schemas.",
+    "Are sentinel dates 1900-01-01 and 9999-12-31 in public.invoice.due_dt representing \"unknown\" and \"no due date\"?",
+    "Is public.legacy_recalc_ticket_priority(bigint) still used by any upstream system or safe to leave revoked?"
+  ]
+}

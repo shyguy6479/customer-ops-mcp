@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: customer-ops-mcp-demo-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: customer_ops_demo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DEMO_ADMIN_PASSWORD:?Set DEMO_ADMIN_PASSWORD in .env}
+      MCP_OWNER_PASSWORD: ${DEMO_OWNER_PASSWORD:?Set DEMO_OWNER_PASSWORD in .env}
+      MCP_READ_PASSWORD: ${DEMO_READ_PASSWORD:?Set DEMO_READ_PASSWORD in .env}
+      MCP_WRITE_PASSWORD: ${DEMO_WRITE_PASSWORD:?Set DEMO_WRITE_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DEMO_POSTGRES_PORT:-54329}:5432"
+    volumes:
+      - pg_demo_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./03-roles.sh:/docker-entrypoint-initdb.d/03-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d customer_ops_demo"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pg_demo_data:

@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Ops MCP — Integration Console</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --border: #d7dce2;
+      --border-strong: #b4bec9;
+      --text: #161b22;
+      --muted: #57606a;
+      --accent: #0f4c81;
+      --accent-soft: #e9f1f8;
+      --ok-bg: #e7f5ec;
+      --ok-fg: #145a32;
+      --warn-bg: #fff6e0;
+      --warn-fg: #7a4f01;
+      --err-bg: #fbeaea;
+      --err-fg: #8c1d18;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #b7dfc5; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #ebd089; }
+    .badge-err { background: var(--err-bg); color: var(--err-fg); border-color: #e5b3b0; }
+    .badge-neutral { background: #eef1f4; color: var(--muted); border-color: var(--border); }
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="password"], input[type="text"], select {
+      font: inherit;
+      font-size: 12px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.danger { background: #9e2a2b; border-color: #9e2a2b; color: #fff; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    nav {
+      display: flex;
+      gap: 2px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      overflow-x: auto;
+    }
+    nav button {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 9px 12px;
+      background: transparent;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    nav button[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    main { max-width: 1220px; margin: 16px auto; padding: 0 16px 32px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .kv { border: 1px solid var(--border); padding: 8px 10px; border-radius: 3px; background: #fafbfc; }
+    .kv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kv .v { font-family: var(--mono); font-size: 12px; margin-top: 2px; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { font-weight: 600; color: var(--muted); background: #fafbfc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.02em; }
+    code, pre { font-family: var(--mono); font-size: 11.5px; }
+    pre {
+      margin: 6px 0 0;
+      padding: 8px 10px;
+      background: #f3f5f8;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .notice { padding: 9px 12px; border-radius: 3px; border: 1px solid var(--border); margin-bottom: 12px; font-size: 12px; }
+    .notice-err { background: var(--err-bg); border-color: #e5b3b0; color: var(--err-fg); }
+    .notice-warn { background: var(--warn-bg); border-color: #ebd089; color: var(--warn-fg); }
+    .empty { color: var(--muted); padding: 16px 4px; font-size: 12px; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tool-card { border-top: 1px solid var(--border); padding: 10px 0; }
+    .tool-card:first-of-type { border-top: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <h1>Customer Ops MCP Console</h1>
+        <div class="subtitle">Operator view &middot; Routes strictly through the authenticated MCP service boundary (no browser DB access)</div>
+      </div>
+      <span id="mode-badge" class="badge badge-neutral">UNAUTHENTICATED</span>
+    </div>
+    <form id="auth-form" class="auth-bar" autocomplete="off">
+      <label class="sr-only" for="bearer-input">OAuth Bearer Token</label>
+      <input id="bearer-input" type="password" size="34" placeholder="Paste OAuth Bearer JWT (held in memory only)" />
+      <button type="submit" class="primary">Load Session</button>
+      <button type="button" id="clear-btn">Clear</button>
+    </form>
+  </header>
+
+  <nav role="tablist" aria-label="Console sections">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="schema">Schema Discovery</button>
+    <button role="tab" aria-selected="false" data-tab="tools">Tool Catalogue</button>
+    <button role="tab" aria-selected="false" data-tab="history">Request History</button>
+    <button role="tab" aria-selected="false" data-tab="audit">Audit History</button>
+    <button role="tab" aria-selected="false" data-tab="permissions">Permissions &amp; Write Gate</button>
+  </nav>
+
+  <main>
+    <div id="global-notice" class="notice" style="display:none"></div>
+    <section id="tab-content" aria-live="polite">
+      <div class="panel">
+        <div class="empty">Enter a valid OAuth Bearer token issued for this MCP server to inspect runtime state, discovered schema facts, tools, request telemetry, and committed write audits. Tokens are kept in JS memory only and never persisted to <code>localStorage</code>.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let token = '';
+      let activeTab = 'overview';
+      let overviewData = null;
+
+      const noticeEl = document.getElementById('global-notice');
+      const contentEl = document.getElementById('tab-content');
+      const modeBadge = document.getElementById('mode-badge');
+
+      function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function showNotice(msg, kind) {
+        if (!msg) { noticeEl.style.display = 'none'; return; }
+        noticeEl.className = 'notice ' + (kind === 'err' ? 'notice-err' : 'notice-warn');
+        noticeEl.textContent = msg;
+        noticeEl.style.display = 'block';
+      }
+
+      async function api(path, opts) {
+        if (!token) throw new Error('Authenticate with a Bearer token first.');
+        const res = await fetch(path, {
+          ...(opts || {}),
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': 'application/json',
+            ...((opts && opts.headers) || {}),
+          },
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const code = body?.error?.code || 'HTTP_' + res.status;
+          const msg = body?.error?.message || res.statusText;
+          const err = new Error(code + ': ' + msg);
+          err.code = code;
+          throw err;
+        }
+        return body;
+      }
+
+      async function renderOverview() {
+        const d = await api('/api/console/overview');
+        overviewData = d;
+        modeBadge.textContent = d.writes_enabled ? 'WRITES ENABLED (GATED)' : 'READ ONLY';
+        modeBadge.className = 'badge ' + (d.writes_enabled ? 'badge-warn' : 'badge-ok');
+        contentEl.innerHTML = `
+          <div class="panel">
+            <h2>Deployment &amp; Connection State</h2>
+            <div class="kv-grid">
+              <div class="kv"><div class="k">Server</div><div class="v">${esc(d.server_name)} v${esc(d.server_version)}</div></div>
+              <div class="kv"><div class="k">Transport</div><div class="v">${esc(d.transport)} (MCP 2026-07-28)</div></div>
+              <div class="kv"><div class="k">Write Mode</div><div class="v">${d.writes_enabled ? 'WRITES ENABLED (separate pool)' : 'READ ONLY (default)'}</div></div>
+              <div class="kv"><div class="k">Read DB Target (Redacted)</div><div class="v">${esc(d.read_target)}</div></div>
+              <div class="kv"><div class="k">Write DB Target</div><div class="v">${esc(d.write_target || 'not loaded')}</div></div>
+              <div class="kv"><div class="k">Statement Timeout</div><div class="v">${esc(d.statement_timeout_ms)} ms</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Metrics Snapshot (Bounded Cardinality)</h2>
+            <div class="kv-grid">
+              <div class="kv"><div class="k">DB Queries</div><div class="v">${esc(d.metrics.dbQueryCount)} (avg ${esc(d.metrics.dbQueryAvgMs)} ms)</div></div>
+              <div class="kv"><div class="k">Pool Wait Avg</div><div class="v">${esc(d.metrics.dbPoolWaitAvgMs)} ms</div></div>
+              <div class="kv"><div class="k">Timeouts</div><div class="v">${esc(d.metrics.dbTimeouts)}</div></div>
+              <div class="kv"><div class="k">Write Denials</div><div class="v">${esc(d.metrics.writeDenials)}</div></div>
+              <div class="kv"><div class="k">Auth Denials</div><div class="v">${esc(d.metrics.authDenials)}</div></div>
+            </div>
+          </div>`;
+      }
+
+      async function renderSchema() {
+        const d = await api('/api/console/schema');
+        if (!d.exists) {
+          contentEl.innerHTML = `<div class="panel"><div class="empty">${esc(d.message)}</div></div>`;
+          return;
+        }
+        const f = d.facts;
+        const relRows = (f.relations || []).map((r) => `
+          <tr>
+            <td><code>${esc(r.schema)}.${esc(r.name)}</code></td>
+            <td>${esc(r.kind)}</td>
+            <td>${r.rlsEnabled ? '<span class="badge badge-ok">ON</span>' : '<span class="badge badge-warn">OFF</span>'}</td>
+            <td>${r.columns.length} cols</td>
+            <td>${r.columns.filter((c) => c.sensitivity?.level === 'high').map((c) => '<code>' + esc(c.name) + '</code>').join(', ') || '&mdash;'}</td>
+            <td>${r.columns.filter((c) => !c.canSelect).map((c) => '<code>' + esc(c.name) + '</code>').join(', ') || '&mdash;'}</td>
+          </tr>`).join('');
+        const linkRows = (f.relationships || []).map((l) => `
+          <tr>
+            <td><code>${esc(l.from)}</code></td>
+            <td><code>${esc(l.to)}</code></td>
+            <td><span class="badge ${l.declared ? 'badge-ok' : l.confidence === 'high' ? 'badge-warn' : 'badge-err'}">${l.declared ? 'DECLARED FK' : l.confidence === 'high' ? 'INFERRED (HIGH)' : 'MISLEADING'}</span></td>
+            <td>${l.matchRate === null ? 'n/a' : (l.matchRate * 100).toFixed(1) + '%'}</td>
+            <td>${esc(l.caveat)}</td>
+          </tr>`).join('');
+        const findings = (f.dataQualityFindings || []).map((q) => `<li><strong>${esc(q.category)}</strong> (<code>${esc(q.relation)}</code>): ${esc(q.detail)}</li>`).join('');
+        contentEl.innerHTML = `
+          <div class="panel">
+            <h2>Discovered Relations (${esc(f.session?.database)} &middot; user <code>${esc(f.session?.current_user)}</code> &middot; read-only: <code>${esc(f.session?.transaction_read_only)}</code>)</h2>
+            <div class="table-wrap"><table><thead><tr><th>Relation</th><th>Kind</th><th>RLS</th><th>Columns</th><th>High-Sensitivity</th><th>Blocked by Privilege</th></tr></thead><tbody>${relRows}</tbody></table></div>
+          </div>
+          <div class="panel">
+            <h2>Relationships (Declared vs Inferred vs Misleading)</h2>
+            <div class="table-wrap"><table><thead><tr><th>From</th><th>To</th><th>Status</th><th>Sample Overlap</th><th>Caveat</th></tr></thead><tbody>${linkRows}</tbody></table></div>
+          </div>
+          <div class="panel"><h2>Data-Quality Findings (Bounded Sample)</h2><ul>${findings}</ul></div>`;
+      }
+
+      async function renderTools() {
+        const d = await api('/api/console/tools');
+        const cards = d.tools.map((t) => `
+          <div class="tool-card">
+            <div class="row-actions" style="justify-content:space-between;">
+              <div><strong>${esc(t.title)}</strong> &nbsp;<code>${esc(t.name)}</code></div>
+              <div class="row-actions">
+                <span class="badge ${t.readOnly ? 'badge-ok' : 'badge-warn'}">${t.readOnly ? 'READ ONLY' : 'WRITE (GATED)'}</span>
+                <span class="badge badge-neutral">${esc(t.permission)}</span>
+              </div>
+            </div>
+            <div class="subtitle" style="margin-top:4px;">Sources: ${t.sourceEntities.map((s) => '<code>' + esc(s) + '</code>').join(', ')} &middot; Annotations (hints only): <code>readOnlyHint=${t.annotations.readOnlyHint}</code>, <code>idempotentHint=${t.annotations.idempotentHint}</code></div>
+            <pre>${esc(t.description)}</pre>
+            <div class="subtitle" style="margin-top:4px;">Example: <code>${esc(t.example)}</code></div>
+          </div>`).join('');
+        contentEl.innerHTML = `<div class="panel"><h2>Curated MCP Tool Catalogue (${d.tools.length} tools)</h2>${cards}</div>`;
+      }
+
+      async function renderHistory() {
+        const d = await api('/api/console/history');
+        if (!d.items.length) {
+          contentEl.innerHTML = `<div class="panel"><div class="empty">No tool calls recorded in this server process yet.</div></div>`;
+          return;
+        }
+        const rows = d.items.map((r) => `
+          <tr>
+            <td><code>${esc(r.timestamp)}</code></td>
+            <td><code>${esc(r.tool)}</code></td>
+            <td><code>${esc(r.actor_id)}</code></td>
+            <td><span class="badge ${r.write_operation ? 'badge-warn' : 'badge-neutral'}">${r.write_operation ? 'WRITE' : 'READ'}</span></td>
+            <td>${esc(r.duration_ms)} ms</td>
+            <td><span class="badge ${r.outcome === 'ok' ? 'badge-ok' : 'badge-err'}">${esc(r.error_code || r.outcome)}</span></td>
+            <td><code>${esc(r.request_id)}</code></td>
+          </tr>`).join('');
+        contentEl.innerHTML = `<div class="panel"><h2>Recent Request Telemetry (Redacted)</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Tool</th><th>Actor</th><th>Mode</th><th>Duration</th><th>Outcome</th><th>Request ID</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      }
+
+      async function renderAudit() {
+        const d = await api('/api/console/audit');
+        if (!d.items.length) {
+          contentEl.innerHTML = `<div class="panel"><div class="empty">No committed write audit events visible in your tenant scope yet.</div></div>`;
+          return;
+        }
+        const rows = d.items.map((a) => `
+          <tr>
+            <td><code>${esc(a.occurred_at)}</code></td>
+            <td><code>${esc(a.actor_id)}</code></td>
+            <td><code>${esc(a.operation)}</code></td>
+            <td><code>${esc(a.target_type)}:${esc(a.target_id)}</code></td>
+            <td><span class="badge badge-ok">${esc(a.outcome)}</span></td>
+            <td><code>${esc(a.request_id)}</code></td>
+            <td><code>${esc(JSON.stringify(a.change_metadata))}</code></td>
+          </tr>`).join('');
+        contentEl.innerHTML = `<div class="panel"><h2>Committed Write Audit Events (integration_mcp.audit_event)</h2><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Actor</th><th>Operation</th><th>Target</th><th>Outcome</th><th>Request ID</th><th>Redacted Metadata</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      }
+
+      async function renderPermissions() {
+        if (!overviewData) overviewData = await api('/api/console/overview');
+        const p = overviewData.principal;
+        const canWrite = overviewData.writes_enabled && p.permissions.includes('tickets:write_status');
+        contentEl.innerHTML = `
+          <div class="panel">
+            <h2>Active Principal &amp; Server Gate</h2>
+            <div class="kv-grid">
+              <div class="kv"><div class="k">Principal</div><div class="v">${esc(p.principal_id)} (${esc(p.actor_type)})</div></div>
+              <div class="kv"><div class="k">Auth Method</div><div class="v">${esc(p.auth_method)}</div></div>
+              <div class="kv"><div class="k">Authorised Tenant Scopes</div><div class="v">${esc(p.tenant_scopes.join(', '))}</div></div>
+              <div class="kv"><div class="k">Permissions</div><div class="v">${esc(p.permissions.join(', ') || 'none')}</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Gated Ticket Status Preview &amp; Update (same OpsService boundary as MCP)</h2>
+            ${!overviewData.writes_enabled ? '<div class="notice notice-warn">Write request denied: this deployment is configured read-only (MCP_WRITES_ENABLED=false).</div>' : ''}
+            <form id="preview-form" class="row-actions">
+              <input id="pf-ticket" type="text" placeholder="Ticket ID (e.g. 2001)" required />
+              <select id="pf-status">
+                <option value="open">open</option>
+                <option value="pending">pending</option>
+                <option value="waiting_customer">waiting_customer</option>
+                <option value="resolved">resolved</option>
+                <option value="closed">closed</option>
+              </select>
+              <button type="submit">Preview Change</button>
+            </form>
+            <div id="preview-out" style="margin-top:12px;"></div>
+          </div>`;
+        document.getElementById('preview-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const out = document.getElementById('preview-out');
+          try {
+            const ticketId = document.getElementById('pf-ticket').value.trim();
+            const newStatus = document.getElementById('pf-status').value;
+            const prev = await api('/api/console/tickets/preview', {
+              method: 'POST',
+              body: JSON.stringify({ ticket_id: ticketId, new_status: newStatus }),
+            });
+            out.innerHTML = `<pre>${esc(JSON.stringify(prev, null, 2))}</pre>` +
+              (canWrite && prev.transition_allowed && prev.confirmation_token
+                ? `<div style="margin-top:8px;"><button id="exec-write-btn" class="danger">Confirm &amp; Execute Status Change (${esc(prev.current_status)} &rarr; ${esc(prev.proposed_status)})</button></div>`
+                : '');
+            const btn = document.getElementById('exec-write-btn');
+            if (btn) {
+              btn.addEventListener('click', async () => {
+                btn.disabled = true;
+                try {
+                  const res = await api('/api/console/tickets/status', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                      ticket_id: prev.ticket_id,
+                      new_status: prev.proposed_status,
+                      expected_updated_at_token: prev.expected_updated_at_token,
+                      idempotency_key: 'console-' + Date.now(),
+                      confirmation_token: prev.confirmation_token,
+                    }),
+                  });
+                  out.innerHTML += `<div class="notice" style="background:var(--ok-bg);color:var(--ok-fg);margin-top:8px;">Committed! Audit Event ID: <code>${esc(res.audit_event_id)}</code> (request <code>${esc(res.request_id)}</code>)</div>`;
+                } catch (wErr) {
+                  showNotice(wErr.message, 'err');
+                }
+              });
+            }
+          } catch (pErr) {
+            showNotice(pErr.message, 'err');
+          }
+        });
+      }
+
+      async function loadTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('nav button').forEach((b) => {
+          b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
+        });
+        showNotice('');
+        if (!token) return;
+        try {
+          if (tab === 'overview') await renderOverview();
+          else if (tab === 'schema') await renderSchema();
+          else if (tab === 'tools') await renderTools();
+          else if (tab === 'history') await renderHistory();
+          else if (tab === 'audit') await renderAudit();
+          else if (tab === 'permissions') await renderPermissions();
+        } catch (err) {
+          showNotice(err.message, 'err');
+        }
+      }
+
+      document.getElementById('auth-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        token = document.getElementById('bearer-input').value.trim();
+        await loadTab(activeTab);
+      });
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        token = '';
+        overviewData = null;
+        document.getElementById('bearer-input').value = '';
+        modeBadge.textContent = 'UNAUTHENTICATED';
+        modeBadge.className = 'badge badge-neutral';
+        showNotice('');
+        contentEl.innerHTML = `<div class="panel"><div class="empty">Session cleared from memory.</div></div>`;
+      });
+      document.querySelectorAll('nav button').forEach((b) => {
+        b.addEventListener('click', () => loadTab(b.dataset.tab));
+      });
+    })();
+  </script>
+</body>
+</html>
