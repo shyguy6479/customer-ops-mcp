@@ -115,6 +115,47 @@ export function mapDbError(err: unknown): AppError {
         retryable: true,
         cause: err,
       });
+    case '28P01': // invalid_password
+    case '28000': // invalid_authorization_specification
+      return new AppError('FORBIDDEN', 'PostgreSQL authentication failed for the configured role.', {
+        retryable: false,
+        cause: err,
+      });
+    case '3D000': // invalid_catalog_name
+      return new AppError('DEPENDENCY_UNAVAILABLE', 'Configured PostgreSQL database does not exist.', {
+        retryable: false,
+        cause: err,
+      });
+    case '42P01': // undefined_table
+    case '42703': // undefined_column
+      return new AppError(
+        'DEPENDENCY_UNAVAILABLE',
+        'Expected table or column was not found in this database. Run `npm run discover` against the real schema and map src/db/queries/ to its actual tables/columns.',
+        { retryable: false, cause: err },
+      );
+    case 'SELF_SIGNED_CERT_IN_CHAIN':
+    case 'UNABLE_TO_VERIFY_LEAF_SIGNATURE':
+    case 'DEPTH_ZERO_SELF_SIGNED_CERT':
+    case 'CERT_HAS_EXPIRED':
+    case 'ERR_TLS_CERT_ALTNAME_INVALID':
+      return new AppError(
+        'DEPENDENCY_UNAVAILABLE',
+        'TLS certificate verification failed when connecting to PostgreSQL (verify sslrootcert / CA chain or provider SSL parameters).',
+        { retryable: false, cause: err },
+      );
+    case 'ECONNREFUSED':
+    case 'ENOTFOUND':
+    case 'EAI_AGAIN':
+    case 'EHOSTUNREACH':
+      return new AppError('DEPENDENCY_UNAVAILABLE', 'PostgreSQL host is unreachable from this runtime.', {
+        retryable: true,
+        cause: err,
+      });
+    case 'ETIMEDOUT':
+      return new AppError('TIMEOUT', 'Network connection to PostgreSQL timed out.', {
+        retryable: true,
+        cause: err,
+      });
     default:
       break;
   }
@@ -124,6 +165,14 @@ export function mapDbError(err: unknown): AppError {
       retryable: true,
       cause: err,
     });
+  }
+
+  if (err instanceof Error && /self[- ]signed certificate|unable to verify/i.test(err.message)) {
+    return new AppError(
+      'DEPENDENCY_UNAVAILABLE',
+      'TLS certificate verification failed when connecting to PostgreSQL (verify sslrootcert / CA chain or provider SSL parameters).',
+      { retryable: false, cause: err },
+    );
   }
 
   if (err instanceof Error && /timeout/i.test(err.message)) {

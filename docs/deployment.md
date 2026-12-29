@@ -106,11 +106,24 @@ This repository includes a Web-Standard Vercel Node.js Function entrypoint ([`ap
    - `OAUTH_JWKS_URI` *(or `OAUTH_HS256_SECRET` for symmetric HS256 testing)*
    - Optional: `MCP_RESOURCE_URL`, `MCP_ALLOWED_HOSTS`, `MCP_ALLOWED_ORIGINS` (`VERCEL_URL` is automatically permitted when unset).
 3. Disable Vercel Deployment Protection (or configure Protection Bypass for Automation) on `/mcp` and `/api/mcp` if external MCP clients connect directly with Bearer JWTs.
-4. Verify after deploy:
-   - `GET https://<your-project>.vercel.app/readyz` → `{ "status": "ready", "read_db": true }`
+4. **Verify step by step after redeploy:**
+   - `GET https://<your-project>.vercel.app/healthz` → `200` (`{ "status": "ok" }`)
+   - `GET https://<your-project>.vercel.app/readyz` → `200` (`{ "status": "ready", "read_db": true }`). On `503`, `reason` and `detail` diagnose TLS certificate errors, auth failure, host reachability, or timeouts without exposing credentials.
    - `GET https://<your-project>.vercel.app/.well-known/oauth-protected-resource` → RFC 9728 metadata
-   - `GET https://<your-project>.vercel.app/console` → Operator Integration Console
-   - Connect your MCP client to `https://<your-project>.vercel.app/mcp` (or `/api/mcp`).
+   - **Mint a short-lived test JWT (if testing with `OAUTH_HS256_SECRET`):**
+     ```bash
+     OAUTH_ISSUER="https://auth.example.com" \
+     OAUTH_AUDIENCE="https://<your-project>.vercel.app/mcp" \
+     OAUTH_HS256_SECRET="<your-secret>" \
+     npm run mint-jwt -- --sub operator-1 --tenants 1001
+     ```
+   - Open `https://<your-project>.vercel.app/console`, paste that JWT into **Load Session**, and inspect Overview / Schema / Tools / Tickets.
+   - Connect MCP Inspector or an MCP client to `https://<your-project>.vercel.app/mcp` (or `/api/mcp`) with `Authorization: Bearer <JWT>`.
+
+### Connecting a Real Customer PostgreSQL Database
+
+- **`pg` v8 TLS note:** `node-postgres` treats `?sslmode=require` as `verify-full`. If your customer Postgres provider uses a custom/intermediate CA not in Node's trust store, supply `sslrootcert` or consult the provider's Node TLS guidance (or append `uselibpqcompat=true&sslmode=require` only when explicitly approved).
+- **Schema mapping:** The query modules in `src/db/queries/` target the discovered schema (`public.org`, `public.customer_contacts`, `public.orders_legacy`, `public.invoice`, `public.tickets`, `public.ticket_events`). Before querying a different customer schema in production, run `npm run discover` against that database's read replica and align `src/db/queries/` and `src/domain/normalizers.ts` to the real tables, columns, and tenant keys.
 
 > **Serverless caveat:** In-memory `/api/console/history`, `/metrics`, and `RateLimiter` state exist per warm function instance on Vercel. Committed write audits live durably in PostgreSQL (`integration_mcp.audit_event`), and structured JSON telemetry logs appear in Vercel Function Logs.
 

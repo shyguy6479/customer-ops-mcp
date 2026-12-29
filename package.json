@@ -18,6 +18,7 @@
     "start": "node dist/src/index.js",
     "start:http": "node dist/src/http.js",
     "discover": "tsx scripts/discover-schema.ts",
+    "mint-jwt": "tsx scripts/mint-jwt.ts",
     "test": "vitest run",
     "test:unit": "vitest run test/unit",
     "test:integration": "vitest run test/integration",

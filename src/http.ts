@@ -17,7 +17,7 @@ import { createBearerVerifier, type AuthContext, type BearerVerifier } from './a
 import { ALL_PERMISSIONS } from './auth/permissions.js';
 import { createReadPool, createWritePool } from './db/pool.js';
 import { withReadTransaction } from './db/read.js';
-import { AppError, httpStatusForError } from './errors.js';
+import { AppError, httpStatusForError, mapDbError } from './errors.js';
 import { createLogger, type Logger } from './observability/logger.js';
 import { defaultMetrics, type MetricsRegistry } from './observability/metrics.js';
 import { OpsService } from './services/opsService.js';
@@ -196,12 +196,23 @@ export function createHttpServer(deps: {
       return;
     }
     if (url.pathname === '/readyz' && req.method === 'GET') {
-      const dbOk = await readPoolPing().catch(() => false);
-      sendJson(res, dbOk ? 200 : 503, {
-        status: dbOk ? 'ready' : 'unavailable',
-        read_db: dbOk,
-        writes_enabled: config.writesEnabled,
-      });
+      try {
+        const dbOk = await readPoolPing();
+        sendJson(res, dbOk ? 200 : 503, {
+          status: dbOk ? 'ready' : 'unavailable',
+          read_db: dbOk,
+          writes_enabled: config.writesEnabled,
+        });
+      } catch (err) {
+        const mapped = mapDbError(err);
+        sendJson(res, 503, {
+          status: 'unavailable',
+          read_db: false,
+          writes_enabled: config.writesEnabled,
+          reason: mapped.code,
+          detail: mapped.message,
+        });
+      }
       return;
     }
     if (url.pathname === '/metrics' && req.method === 'GET') {

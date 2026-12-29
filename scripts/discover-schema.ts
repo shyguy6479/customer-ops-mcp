@@ -578,26 +578,30 @@ async function main(): Promise<void> {
     const fkLikePattern = /(org_ref|org_id|account_id|customer|customer_ref|contact|order_no|ticket_id|owner_user_id|audit_event_id)$/i;
 
     for (const rel of relations) {
-      if (rel.kind !== 'table' || rel.schema !== 'public') continue;
+      if (rel.kind !== 'table' || rel.schema === 'integration_mcp') continue;
       for (const col of rel.columns) {
         if (!col.canSelect) continue;
         if (!fkLikePattern.test(col.name)) continue;
 
         for (const pk of pkColumns) {
-          if (pk.schema !== 'public') continue;
-          if (pk.table === rel.name && pk.column === col.name) continue;
+          if (pk.schema === 'integration_mcp') continue;
+          if (pk.table === rel.name && pk.column === col.name && pk.schema === rel.schema) continue;
           if (pk.type !== col.dataType) continue;
           const pairKey = `${rel.schema}.${rel.name}.${col.name}->${pk.schema}.${pk.table}.${pk.column}`;
           if (declaredPairs.has(pairKey)) continue;
 
           // Only test plausible pairs to avoid noisy cartesian probes
+          const colLower = col.name.toLowerCase();
+          const pkLower = pk.table.toLowerCase();
           const plausible =
-            (col.name.includes('org') && pk.table === 'org') ||
-            (col.name === 'account_id' && pk.table === 'org') ||
-            (col.name.startsWith('customer') && pk.table === 'org') ||
-            (col.name === 'contact' && pk.table === 'customer_contacts') ||
-            (col.name === 'order_no' && pk.table === 'orders_legacy') ||
-            (col.name === 'ticket_id' && pk.table === 'tickets');
+            colLower.includes(pkLower) ||
+            pkLower.includes(colLower.replace(/_(id|ref)$/, '')) ||
+            (colLower.includes('org') && pkLower === 'org') ||
+            (colLower === 'account_id' && pkLower === 'org') ||
+            (colLower.startsWith('customer') && (pkLower === 'org' || pkLower.includes('customer'))) ||
+            (colLower === 'contact' && pkLower === 'customer_contacts') ||
+            (colLower === 'order_no' && pkLower === 'orders_legacy') ||
+            (colLower === 'ticket_id' && pkLower === 'tickets');
           if (!plausible) continue;
 
           const overlapRes = await client.query(`
