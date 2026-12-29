@@ -57,7 +57,12 @@ npm run lint && npm run build
 npm test
 
 # 7. Run stdio MCP server
-node dist/src/index.js
+npm start
+
+# 8. Or run local Streamable HTTP MCP server + Integration Console (/console)
+npm run start:http
+# In another shell, mint a short-lived local dev JWT for /console or /mcp:
+npm run mint-jwt -- --sub local-operator --tenants 1001,1003,1004,1005
 ```
 
 ## How Do I Connect a Real Customer Database?
