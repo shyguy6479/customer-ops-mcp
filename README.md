@@ -96,6 +96,6 @@ Every successful mutation commits `UPDATE public.tickets`, `INSERT INTO public.t
 - [docs/tool-design.md](docs/tool-design.md) — Mapping messy tables to the 12 curated MCP tools
 - [docs/threat-model.md](docs/threat-model.md) — 24 threats, mitigations, residual risks, test coverage
 - [ops/postgres/least-privilege-example.sql](ops/postgres/least-privilege-example.sql) — DBA-reviewable role/grant/RLS template
-- [docs/deployment.md](docs/deployment.md) — Local stdio, MCP client config, remote HTTP OAuth, Docker
+- [docs/deployment.md](docs/deployment.md) — Local stdio, MCP client config, remote HTTP OAuth, Docker, and Vercel serverless ([`api/index.ts`](api/index.ts), [`vercel.json`](vercel.json))
 - [docs/handoff.md](docs/handoff.md) — Audit trade-offs & customer go-live verification checklist
 - [docs/demo-script.md](docs/demo-script.md) — 5–10 minute FDE demo walkthrough

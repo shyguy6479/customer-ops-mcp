@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const SRC_DIR = join(ROOT, 'src');
+const SCAN_DIRS = [join(ROOT, 'src'), join(ROOT, 'api')];
 
 function walk(dir) {
   const out = [];
@@ -25,7 +25,8 @@ const PROHIBITED_PATTERNS = [
 ];
 
 let failures = 0;
-for (const file of walk(SRC_DIR)) {
+for (const scanDir of SCAN_DIRS) {
+  for (const file of walk(scanDir)) {
   const rel = relative(ROOT, file);
   const lines = readFileSync(file, 'utf8').split('\n');
   lines.forEach((line, idx) => {
@@ -37,7 +38,8 @@ for (const file of walk(SRC_DIR)) {
         failures += 1;
       }
     }
-  });
+    });
+  }
 }
 
 if (failures > 0) {
